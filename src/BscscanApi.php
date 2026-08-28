@@ -109,7 +109,7 @@ class BscscanApi implements ProxyApi
 
     function ethCall($params): string
     {
-        return $this->send('eth_call', ['params' => $params, 'latest']);
+        return $this->send('eth_call', ['params' => json_encode([$params, 'latest'])]);
     }
 
     function blockNumber()
